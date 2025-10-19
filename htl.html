@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Section</title>
+    <style>
+        :root {
+            --bg-color: #fdfdfd;
+            --main-color: #24ce24;
+            --text-color: #333;
+            --second-color: #fff;
+        }
+        
+        .portfolio {
+            background: var(--bg-color);
+            padding: 6rem 9% 4rem;
+        }
+        
+        .portfolio h2 {
+            margin-bottom: 4rem;
+            text-align: center;
+            font-size: 3.5rem;
+        }
+        
+        .portfolio h2 span {
+            color: var(--main-color);
+        }
+        
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.8rem 1.8rem;
+            background: transparent;
+            border: 2px solid var(--main-color);
+            border-radius: 0.6rem;
+            color: var(--main-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--main-color);
+            color: var(--second-color);
+        }
+        
+        .portfolio-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            align-items: center;
+            gap: 2.5rem;
+        }
+        
+        .portfolio-box {
+            position: relative;
+            border-radius: 2rem;
+            box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            height: 25rem;
+            transition: transform 0.5s ease, box-shadow 0.3s ease;
+        }
+        
+        .portfolio-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .portfolio-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-box:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), var(--main-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 4rem;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-box:hover .portfolio-layer {
+            transform: translateY(0);
+        }
+        
+        .portfolio-layer h4 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--second-color);
+        }
+        
+        .portfolio-layer p {
+            font-size: 1.4rem;
+            margin: 0.3rem 0 1rem;
+            color: var(--second-color);
+        }
+        
+        .portfolio-layer a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 5rem;
+            height: 5rem;
+            background: var(--text-color);
+            border-radius: 50%;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-layer a:hover {
+            background: var(--second-color);
+            box-shadow: 0 0 1rem var(--text-color);
+            transform: rotate(15deg);
+        }
+        
+        .portfolio-layer a i {
+            font-size: 2rem;
+            color: var(--second-color);
+        }
+        
+        .portfolio-layer a:hover i {
+            color: var(--main-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .portfolio-container {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .portfolio-layer h4 {
+                font-size: 2rem;
+            }
+            
+            .portfolio-layer p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+    <!-- Boxicons CSS -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <h2 class="heading">My <span>Projects</span></h2>
+
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+            <button class="filter-btn" data-filter="app">Apps</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+        </div>
+
+        <div class="portfolio-container">
+            <div class="portfolio-box" data-category="web">
+                <img src="/imges/portfolio1.jpg" loading="lazy" alt="E-commerce Website">
+                <div class="portfolio-layer">
+                    <h4>E-commerce Site</h4>
+                    <p>Online store with product catalog and shopping cart functionality.</p>
+                    <a href="#" aria-label="View E-commerce Project" target="_blank"><i class='bx bx-link-external'></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-box" data-category="web">
+                <img src="/imges/portfolio2.jpg" loading="lazy" alt="Blog Platform">
+                <div class="portfolio-layer">
+                    <h4>Blog Platform</h4>
+                    <p>Responsive blog with article categories and search functionality.</p>
+                    <a href="#" aria-label="View Blog Project" target="_blank"><i class='bx bx-link-external'></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-box" data-category="design">
+                <img src="/imges/portfolio3.jpg" loading="lazy" alt="Landing Page">
+                <div class="portfolio-layer">
+                    <h4>Product Landing Page</h4>
+                    <p>High-converting landing page with call-to-action elements.</p>
+                    <a href="#" aria-label="View Landing Page Project" target="_blank"><i class='bx bx-link-external'></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-box" data-category="app">
+                <img src="/imges/portfolio4.jpg" loading="lazy" alt="Dashboard UI">
+                <div class="portfolio-layer">
+                    <h4>Admin Dashboard</h4>
+                    <p>Clean admin interface with data visualization components.</p>
+                    <a href="#" aria-label="View Dashboard Project" target="_blank"><i class='bx bx-link-external'></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-box" data-category="web">
+                <img src="/imges/portfolio5.jpg" loading="lazy" alt="Portfolio Website">
+                <div class="portfolio-layer">
+                    <h4>Portfolio Website</h4>
+                    <p>Personal portfolio showcasing design and development work.</p>
+                    <a href="#" aria-label="View Portfolio Project" target="_blank"><i class='bx bx-link-external'></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-box" data-category="app">
+                <img src="/imges/portfolio6.jpg" loading="lazy" alt="Weather App">
+                <div class="portfolio-layer">
+                    <h4>Weather Application</h4>
+                    <p>Real-time weather data display with location detection.</p>
+                    <a href="#" aria-label="View Weather App Project" target="_blank"><i class='bx bx-link-external'></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Filtering Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-box');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const filterValue = button.getAttribute('data-filter');
+                    
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Smooth hover effects
+            portfolioItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
